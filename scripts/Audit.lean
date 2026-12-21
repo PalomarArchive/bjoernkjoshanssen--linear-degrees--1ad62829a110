@@ -17,3 +17,12 @@ import LinearDegrees
 #print axioms LinRep.generic_list
 #print axioms LinRep.compare_all
 #print axioms LinRep.Covers.genericLift
+#print axioms Lin.split
+#print axioms Lin.edge_meet
+#print axioms Lin.test_reading
+#print axioms Lin.transport
+#print axioms Lin.generic_free
+#print axioms Lin.masked_reduction
+#print axioms Lin.fixed_output
+#print axioms Lin.test_complete
+#print axioms Lin.candidate_test

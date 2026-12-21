@@ -9,7 +9,7 @@ public import LinearDegrees.BorelBase
 # Existing meets of linear degrees
 
 A Borel test and selector for binary meets, and a category criterion for their
-existence. No lattice structure on the btt-degrees is assumed.
+existence. No lattice structure on the linear degrees is assumed.
 -/
 
 @[expose] public section

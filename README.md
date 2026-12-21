@@ -21,9 +21,14 @@ binary linear degrees. **The unconditional rigidity theorem is still open in thi
   representing the automorphism on a comeager set. The five arguments
   used to recover a generic list are handled by open maps.
 
-Remaining work includes connecting the graph test to the concrete degrees,
-the disjointness construction and countable-section argument producing
-the cover, and the local linearization and shift decoding proof.
+* [Test](LinearDegrees/Test.lean) realizes the order test directly with
+  parity operators. [Variation](LinearDegrees/Variation.lean) varies one
+  unseen position per column. [Candidates](LinearDegrees/Candidates.lean)
+  proves `Lin.candidate_test` with countable sections everywhere and
+  coverage of every representative of the correct degree on generic inputs.
+
+Remaining work includes turning this relation into countably many Borel
+functions, local linearization and the shift decoding proof.
 
 ## Verification
 

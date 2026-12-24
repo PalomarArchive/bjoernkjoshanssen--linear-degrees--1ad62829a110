@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Rigidity of the binary linear degrees"
+  description: >-
+    Every order automorphism of the binary linear degrees is the identity.
+    A reduction computes each output bit as the parity of a computably
+    supplied finite list of oracle bits plus a computable constant bit.
+    List lengths may grow without bound. We construct the degree order,
+    obtain a Borel representative of any automorphism on a comeager set
+    and use a shift recurrence to recover the input degree.
+  authors: ["Bjørn Kjos-Hanssen"]
+  responsible_maintainers: ["Bjørn Kjos-Hanssen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03D30", "03E15", "03B35"]
+
+sources:
+  - title: "Rigidity of the linear degrees"
+    type: "paper"
+    relationship: "formalizes"
+    location: "Unpublished research draft, 21 December 2026, linear-rigidity.pdf, page 1, Theorem 1"
+    note: >-
+      ChatGPT prepared the draft for Bjørn Kjos-Hanssen. The comparison
+      immediately preceding Theorem 1 allows a computable constant term.
+
+related_formalizations:
+  - id: "https://github.com/bjoernkjoshanssen/btt-degrees/tree/974010454e8f4a9ff4919d8acd80add4972b1b1a/Btt"
+    relationship: "builds-on"
+    note: >-
+      The Borel modules adapt translated lists and category arguments
+      to affine operators and a comeager domain. See third_party for
+      attribution including earlier work in tt-auto. Mathlib is the
+      only direct Lake dependency.
+
+status:
+  scope: >-
+    The sole registry result is rigidity of the full order of binary linear
+    degrees. A surjective presentation compares all Boolean sequences by
+    computable parity rows with computable constants. The auxiliary existence
+    theorem realizes this specification by the quotient under mutual
+    reducibility. The main theorem applies to arbitrary order automorphisms
+    with no regularity assumption. It also states that their group has
+    cardinality one. No larger alphabet is covered. Counts exclude the two
+    Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Lin.Palomar.rigidity"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Bjørn Kjos-Hanssen posed the question, suggested investigating
+        rigidity in light of related degree structures, directed the
+        formalization and maintains the repository.
+    - method: "agent"
+      models: ["OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "ChatGPT with Lean and GitHub tools"
+      tool_setup: >-
+        ChatGPT developed the mathematical argument and wrote the informal
+        research draft. Codex implemented the Lean proof, adapted the
+        representation modules, prepared the independent statement and
+        submission files, and ran the build and transitive axiom checks.
+      prompting_notes: >-
+        The maintainer asked whether linear degrees are rigid in ZFC, then requested the Lean proof and
+        preparation of a Palomar entry.
+  notes: >-
+    The AI contribution includes mathematical discovery and formalization.
+    Earlier work used in the proof is credited separately.
+
+fidelity:
+  divergences: >-
+    The draft uses finite sets. Lists encode them by keeping indices
+    of odd multiplicity. Computing either representation from the other
+    is effective. The Lean proof implements the graph test directly on
+    degrees and only needs a Borel representative on a comeager set.
+    The comparison includes existence and transports the result to all
+    presentations of the order.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The proof development was merged in pull request 1 on main. Lean checked the proof and its transitive axiom dependencies.
+    No independent human review of the mathematical argument, statement
+    fidelity or historical priority is claimed.
+
+alignment:
+  namespace: "Lin.Palomar"
+  statements:
+    - source: "Definition of binary linear degrees preceding Theorem 1"
+      lean: "Lin.Palomar.exists_presentation"
+      module: "Solution"
+      status: "proved"
+      note: "The quotient realizes precisely the computable parity comparison."
+    - source: "Rigidity of the linear degrees, Theorem 1"
+      lean: "Lin.Palomar.rigidity"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Conjugation transports Lin.rigidity to the proposed presentation.
+        The identity automorphism witnesses nonemptiness.
+
+acknowledgements: >-
+  The project uses Lean and Mathlib. See third_party for the
+  licence and notice accompanying the adapted representation proofs.

@@ -1,5 +1,5 @@
 module
-import LinearDegrees
+import Solution
 
 #print axioms Lin.Affine.comp
 #print axioms Lin.deg_le
@@ -42,3 +42,8 @@ import LinearDegrees
 #print axioms Lin.Triangle.decode
 #print axioms Lin.extensive
 #print axioms Lin.rigidity
+
+#print axioms Lin.Palomar.parity_eq
+#print axioms Lin.Palomar.canonical
+#print axioms Lin.Palomar.exists_presentation
+#print axioms Lin.Palomar.rigidity

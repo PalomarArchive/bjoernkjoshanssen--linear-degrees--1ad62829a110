@@ -12,6 +12,24 @@ the parity of a computably supplied finite list of input bits plus a computable
 constant bit. Repeated indices cancel in pairs. List lengths may grow without
 bound. The degree order is the quotient by mutual reducibility.
 
+## Palomar statement
+
+The single result proposed for registration is rigidity of the **binary**
+linear degrees. [Challenge.lean](Challenge.lean) imports only Mathlib.
+It specifies reduction directly by XOR of the listed oracle answers and
+a computable bit. The finite list is computed from the input alone.
+
+* `Lin.Palomar.exists_presentation` supplies a partial order and a surjective
+  degree map that realize precisely this comparison. This rules out vacuity.
+* `Lin.Palomar.rigidity` says every order automorphism of any such presentation
+  is the identity. Equivalently, its automorphism group has cardinality one.
+
+[Solution.lean](Solution.lean) identifies this XOR formula with the recursive
+parity computation in the quotient. It transports automorphisms by an order
+isomorphism to apply `Lin.rigidity`. The two `sorry` placeholders belong
+only to the Challenge. [Comparator](comparator.json) checks both proofs.
+[Metadata](formalization.yaml) describes the scope and AI contributions.
+
 ## Proof guide
 
 * [Basic](LinearDegrees/Basic.lean) and [Operations](LinearDegrees/Operations.lean)
@@ -64,11 +82,16 @@ lake exe cache get Mathlib.Computability.PartrecCode Mathlib.Order.RelIso.Basic 
   Mathlib.Topology.Baire.BaireMeasurable Mathlib.Topology.Baire.Lemmas \
   Mathlib.Topology.Baire.CompleteMetrizable Mathlib.Topology.MetricSpace.PiNat \
   Mathlib.MeasureTheory.Constructions.BorelSpace.Basic Mathlib.MeasureTheory.Constructions.Polish.Basic \
-  Mathlib.LinearAlgebra.Span.Defs Mathlib.Tactic.Abel
+  Mathlib.SetTheory.Cardinal.Defs Mathlib.LinearAlgebra.Span.Defs Mathlib.Tactic.Abel
 lake build
 lake env lean scripts/Audit.lean
 ```
 
-The audit reports only `propext`, `Classical.choice` and `Quot.sound` for all 41 declarations it checks.
+The audit reports only `propext`, `Classical.choice` and `Quot.sound` for the original 41 declarations. The audit also checks the four additions in Solution.
 
+Run `lake comparator --config comparator.json` in a fresh Linux checkout
+with Bubblewrap and the Mathlib cache. The read-only GitHub workflow runs
+the pinned Palomar verifier on the PR head and on main. It creates no entry.
+
+The proposed project license is [Apache-2.0](LICENSE).
 See [third_party](third_party/README.md) for adapted proof sources.
